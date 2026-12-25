@@ -1,0 +1,6 @@
+@import "tailwindcss";
+body{background:#000;color:#f4f2ff;font-family:system-ui,sans-serif}
+.btn{min-height:52px;border-radius:16px;padding:0 20px;font-weight:600;background:#1a1530;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.go{background:linear-gradient(110deg,#7c3aed,#2563eb)}
+.field{min-height:52px;border-radius:16px;background:#0f0c1d;border:1px solid #3b3166;padding:0 16px;width:100%}
