@@ -35,8 +35,8 @@ function App(){
         <button className="btn" onClick={()=>join(typed)}>Join Room</button>
         <button className="btn" onClick={()=>setScan(true)}>Scan QR code</button>
         {scan&&<Scanner found={join}/>}</>}
-      {role&&<><h2 className="text-2xl font-bold">{room.linked?'Phones linked':'Waiting for the other phone'}</h2>
-        {role==='host'&&!room.linked&&<div className="self-center rounded-3xl bg-white p-4"><QRCodeSVG size={220} value={`${location.origin}/?join=${code}`}/></div>}
+      {role&&<><h2 className="text-2xl font-bold">{room.linked?(role==='host'?`${room.count+1} phones linked`:'Phone linked'):'Waiting for other phones'}</h2>
+        {role==='host'&&room.count<3&&<div className="self-center rounded-3xl bg-white p-4"><QRCodeSVG size={220} value={`${location.origin}/?join=${code}`}/></div>}
         <p className="text-center text-4xl font-bold tracking-widest">{code}</p>
         {room.error&&<p className="text-amber-300">{room.error}</p>}
         <button className="btn go" disabled={!room.linked} onClick={()=>setScreen('source')}>Choose video</button>
